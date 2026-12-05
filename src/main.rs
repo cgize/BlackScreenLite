@@ -1,4 +1,4 @@
-//! BlackScreen: simula una pantalla apagada.
+//! Black Screen Lite (BSL): simula una pantalla apagada.
 //! Ventana negra, fullscreen sobre todos los monitores, siempre por delante.
 //! Doble Esc (dos pulsaciones en menos de 500 ms) cierra la app.
 //!
@@ -239,7 +239,7 @@ const fn wide<const N: usize>(s: &[u8; N]) -> [u16; N] {
     out
 }
 
-static CLASS: [u16; 12] = wide(b"BlackScreen\0");
+static CLASS: [u16; 4] = wide(b"BSL\0");
 
 #[panic_handler]
 fn panic(_: &core::panic::PanicInfo) -> ! {

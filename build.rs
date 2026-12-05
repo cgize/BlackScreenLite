@@ -1,12 +1,12 @@
 //! Script de compilacion, sin dependencias:
 //!  - flags de linker para un exe minimo sin CRT,
-//!  - icono: convierte assets/blackscreen.ico en un .res (el formato binario que
+//!  - icono: convierte assets/bsl.ico en un .res (el formato binario que
 //!    produce rc.exe) y se lo pasa al linker, asi no hace falta el Windows SDK,
 //!  - manifiesto uiAccess opcional (feature "uiaccess").
 
 use std::{env, fs, path::PathBuf};
 
-const ICO: &str = "assets/blackscreen.ico";
+const ICO: &str = "assets/bsl.ico";
 
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
@@ -33,7 +33,7 @@ fn main() {
     link("/MERGE:.pdata=.rdata");
 
     let res = PathBuf::from(env::var_os("OUT_DIR").unwrap()).join("icon.res");
-    fs::write(&res, ico_to_res(&fs::read(ICO).expect("falta assets/blackscreen.ico"))).unwrap();
+    fs::write(&res, ico_to_res(&fs::read(ICO).expect("falta assets/bsl.ico"))).unwrap();
     link(res.to_str().unwrap());
 
     if env::var_os("CARGO_FEATURE_UIACCESS").is_some() {

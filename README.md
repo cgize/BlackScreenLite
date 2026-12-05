@@ -1,13 +1,13 @@
-# BlackScreen
+# Black Screen Lite (BSL)
 
-Pantalla negra a pantalla completa (todos los monitores) que simula el monitor apagado. Mantiene el equipo despierto mientras está abierta. **Doble Esc** para salir.
+A full-screen black overlay (across all monitors) that makes the display look switched off. Keeps the computer awake while it's open. Press **Esc twice** to exit.
 
-Win32 puro en Rust, `no_std`, sin dependencias: el exe pesa ~6 KB.
+Pure Win32 in Rust, `no_std`, zero dependencies: the exe is ~6 KB.
 
 ```powershell
 cargo build --release
 ```
 
-Para que tape también el menú Inicio y el Administrador de tareas, instálala con `uiAccess` (PowerShell como administrador): `.\install.ps1`. Para desinstalar: `.\install.ps1 -Uninstall`.
+To also cover the Start menu and Task Manager, install it with `uiAccess` (PowerShell as administrator): `.\install.ps1`. To uninstall: `.\install.ps1 -Uninstall`.
 
-Licencia MIT.
+MIT License.

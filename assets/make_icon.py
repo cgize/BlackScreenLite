@@ -1,4 +1,4 @@
-"""Genera assets/blackscreen.ico: un monitor con la pantalla en negro.
+"""Genera assets/bsl.ico: un monitor con la pantalla en negro.
 
 Uso: python assets/make_icon.py   (requiere Pillow)
 Cada tamano se dibuja a 8x y se reduce, y se guarda como PNG de paleta
@@ -68,7 +68,7 @@ def main():
         out += struct.pack("<BBBBHHII", dim, dim, 0, 0, 1, 32, len(data), offset)
         offset += len(data)
     out += b"".join(images)
-    path = Path(__file__).with_name("blackscreen.ico")
+    path = Path(__file__).with_name("bsl.ico")
     path.write_bytes(out)
     print(f"{path}: {len(out)} bytes", [len(i) for i in images])
 
